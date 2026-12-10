@@ -1,0 +1,17 @@
+
+USE kiert_db;
+
+-- ============================================================
+-- AÑADIR SOPORTE PARA REPOSITORIOS GITHUB
+-- ============================================================
+ALTER TABLE recursos_biblioteca
+    ADD COLUMN es_repositorio BOOLEAN NOT NULL DEFAULT FALSE AFTER es_usuario,
+    ADD COLUMN repo_owner VARCHAR(150) NULL AFTER es_repositorio,
+    ADD COLUMN repo_name VARCHAR(150) NULL AFTER repo_owner,
+    ADD COLUMN repo_lenguaje VARCHAR(50) NULL AFTER repo_name,
+    ADD COLUMN repo_estrellas INT NULL AFTER repo_lenguaje,
+    ADD COLUMN repo_forks INT NULL AFTER repo_estrellas,
+    ADD COLUMN repo_actualizado TIMESTAMP NULL AFTER repo_forks;
+
+CREATE INDEX idx_recursos_repositorios
+    ON recursos_biblioteca (es_repositorio, activo, fecha_agregado DESC);
